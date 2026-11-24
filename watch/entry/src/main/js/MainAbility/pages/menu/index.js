@@ -26,7 +26,7 @@ export default {
     this.status = v.label + ' ' + v.time + (v.running ? '' : ' · durdu');
   },
 
-  openTimer: function () { router.replace({ uri: 'pages/index/index' }); },
+  openTimer: function () { engine.flush(function () { router.replace({ uri: 'pages/index/index' }); }); },
   openStats: function () { router.replace({ uri: 'pages/istatistik/index' }); },
   openSettings: function () { router.replace({ uri: 'pages/ayarlar/index' }); },
   openBreak: function () { router.replace({ uri: 'pages/mola/index' }); },
@@ -34,6 +34,6 @@ export default {
   // soldan sağa kaydırınca geri
   onSwipe: function (e) {
     if (!e) return;
-    if (e.direction === 'right') router.replace({ uri: 'pages/index/index' });
+    if (e.direction === 'right') this.openTimer();
   }
 };

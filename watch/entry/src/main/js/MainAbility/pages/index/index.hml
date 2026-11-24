@@ -1,4 +1,5 @@
-<stack class="container" onswipe="onSwipe">
+<div class="container" onswipe="onSwipe">
+  <stack class="box">
     <!-- saat sınıfı veriye bağlamayı kabul etmiyor: her aşamanın kendi renkli halkası -->
     <progress class="ring work" type="arc" percent="{{percent}}" show="{{isWork}}"></progress>
     <progress class="ring short" type="arc" percent="{{percent}}" show="{{isShort}}"></progress>
@@ -28,4 +29,5 @@
     </div>
 
     <text class="menu" onclick="openMenu">MENÜ</text>
-</stack>
+  </stack>
+</div>

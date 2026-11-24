@@ -273,7 +273,7 @@ function view() {
     mode: state.mode,
     label: MODES[state.mode].label,
     time: pad(Math.floor(secs / 60)) + ':' + pad(secs % 60),
-    percent: Math.round((1 - left / total) * 100),
+    percent: Math.max(0, Math.min(100, Math.round((1 - (secs * 1000) / total) * 100))),
     running: state.running,
     round: state.round,
     every: settings.every
@@ -310,11 +310,14 @@ function streak() {
 
 function setListener(fn) { listener = fn; }
 
+// sayfa değiştirmeden önce kayıtların bitmesini bekler
+function flush(cb) { store.flush(cb); }
+
 // düğmeye basınca kısa dokunma hissi
 function haptic() { buzz('short'); }
 
 export default {
-  load: load, view: view, setListener: setListener, haptic: haptic,
+  load: load, view: view, setListener: setListener, flush: flush, haptic: haptic,
   toggle: toggle, reset: reset, skip: skip,
   settings: settings, presetName: presetName, nextPreset: nextPreset, adjust: adjust, flip: flip,
   week: week, streak: streak

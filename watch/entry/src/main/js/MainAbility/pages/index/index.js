@@ -62,6 +62,6 @@ export default {
   },
 
   openMenu: function () {
-    router.replace({ uri: 'pages/menu/index' });
+    engine.flush(function () { router.replace({ uri: 'pages/menu/index' }); });
   }
 };

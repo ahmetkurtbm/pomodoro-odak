@@ -1,99 +1,107 @@
-/* 466 × 466 yuvarlak ekran; hedef 9 sabit konumdan birinde çıkar (p0..p8) */
+/* 380 × 380 kutu, ekranın ortasında (yuvarlak ve kare saatte aynı); hedef 9 sabit konumdan birinde çıkar (p0..p8) */
 
 .container {
-  width: 466px;
-  height: 466px;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
   background-color: #000000;
 }
+
+.box {
+  width: 380px;
+  height: 380px;
+}
+
 
 .bg {
   left: 0px;
   top: 0px;
-  width: 466px;
-  height: 466px;
+  width: 100%;
+  height: 100%;
   background-color: #000000;
 }
 
 .msg {
-  left: 83px;
-  top: 40px;
-  width: 300px;
-  height: 44px;
+  left: 68px;
+  top: 33px;
+  width: 245px;
+  height: 36px;
   text-align: center;
-  font-size: 30px;
+  font-size: 24px;
   color: #5AF0FF;
 }
 
 .detail {
-  left: 63px;
-  top: 200px;
-  width: 340px;
-  height: 66px;
+  left: 51px;
+  top: 163px;
+  width: 277px;
+  height: 54px;
   text-align: center;
-  font-size: 24px;
+  font-size: 20px;
   color: #FFFFFF;
 }
 
 .menu {
-  left: 148px;
-  top: 388px;
-  width: 170px;
-  height: 60px;
-  border-radius: 30px;
+  left: 121px;
+  top: 316px;
+  width: 139px;
+  height: 49px;
+  border-radius: 24px;
   background-color: #0C1A22;
   text-align: center;
-  font-size: 22px;
+  font-size: 18px;
   color: #7D8FA3;
 }
 
 .target {
-  width: 96px;
-  height: 96px;
-  border-radius: 48px;
+  width: 78px;
+  height: 78px;
+  border-radius: 39px;
   background-color: #5AF0FF;
 }
 
 .p0 {
-  left: 185px;
-  top: 185px;
+  left: 151px;
+  top: 151px;
 }
 
 .p1 {
-  left: 289px;
-  top: 185px;
+  left: 236px;
+  top: 151px;
 }
 
 .p2 {
-  left: 259px;
-  top: 259px;
+  left: 211px;
+  top: 211px;
 }
 
 .p3 {
-  left: 185px;
-  top: 289px;
+  left: 151px;
+  top: 236px;
 }
 
 .p4 {
-  left: 111px;
-  top: 259px;
+  left: 91px;
+  top: 211px;
 }
 
 .p5 {
-  left: 81px;
-  top: 185px;
+  left: 66px;
+  top: 151px;
 }
 
 .p6 {
-  left: 111px;
-  top: 111px;
+  left: 91px;
+  top: 91px;
 }
 
 .p7 {
-  left: 185px;
-  top: 81px;
+  left: 151px;
+  top: 66px;
 }
 
 .p8 {
-  left: 259px;
-  top: 111px;
+  left: 211px;
+  top: 91px;
 }

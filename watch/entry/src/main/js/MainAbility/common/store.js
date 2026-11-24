@@ -15,10 +15,38 @@ function get(key, def, cb) {
   }
 }
 
+// Yazma eşzamansızdır. Sayfa değiştirirken yazma bitmeden yeni sayfa okursa eski durumu görür
+// ve sayaç durmuş gibi görünür; bu yüzden bekleyen yazmalar sayılır, flush bitince haber verir.
+var pending = 0, flushWaiting = [];
+
+function settle() {
+  pending -= 1;
+  if (pending <= 0) {
+    pending = 0;
+    var list = flushWaiting; flushWaiting = [];
+    for (var i = 0; i < list.length; i++) list[i]();
+  }
+}
+
 function set(key, value) {
+  pending += 1;
   try {
-    storage.set({ key: key, value: '' + value });
-  } catch (e) { /* kayıt olmazsa uygulama yine çalışır */ }
+    storage.set({
+      key: key,
+      value: '' + value,
+      success: settle,
+      fail: settle
+    });
+  } catch (e) { settle(); /* kayıt olmazsa uygulama yine çalışır */ }
+}
+
+// bekleyen yazmalar bitince cb çağrılır (yoksa hemen); en geç 600 ms sonra yine çağrılır
+function flush(cb) {
+  if (pending === 0) { cb(); return; }
+  var done = false;
+  function once() { if (!done) { done = true; cb(); } }
+  flushWaiting.push(once);
+  setTimeout(once, 600);
 }
 
 // "25,5,15" -> [25, 5, 15]
@@ -28,4 +56,4 @@ function numbers(text) {
   return out;
 }
 
-export default { get: get, set: set, numbers: numbers };
+export default { get: get, set: set, flush: flush, numbers: numbers };

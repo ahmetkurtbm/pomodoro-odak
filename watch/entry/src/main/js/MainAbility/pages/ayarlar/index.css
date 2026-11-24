@@ -1,13 +1,13 @@
 /* Kaydırılabilir ayar listesi; yuvarlak ekranda satırlar ortada dar tutulur */
 
 .list {
-  width: 466px;
-  height: 466px;
+  width: 100%;
+  height: 100%;
   background-color: #000000;
 }
 
 .head {
-  width: 466px;
+  width: 100%;
   height: 110px;
   justify-content: center;
   align-items: flex-end;
@@ -22,7 +22,7 @@
 }
 
 .row {
-  width: 466px;
+  width: 100%;
   height: 90px;
   flex-direction: row;
   justify-content: center;
@@ -73,7 +73,7 @@
 }
 
 .foot {
-  width: 466px;
+  width: 100%;
   height: 150px;
   justify-content: center;
 }

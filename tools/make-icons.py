@@ -50,14 +50,17 @@ def skip(n, col):
 
 
 def reset(n, col):
+    # saat yönünde dönen yenileme oku: yay 20..300 derece, ok ucu yayın bittiği yerde
     im = canvas(n); d = ImageDraw.Draw(im); s = n * SS
-    w = int(s * 0.1)
-    d.arc((s * 0.2, s * 0.2, s * 0.8, s * 0.8), start=40, end=330, fill=col, width=w)
-    # ok ucu
-    a = math.radians(40)
+    w = int(s * 0.12)
+    d.arc((s * 0.2, s * 0.2, s * 0.8, s * 0.8), start=20, end=300, fill=col, width=w)
+    a = math.radians(300)
     cx, cy, r = s * 0.5, s * 0.5, s * 0.3
-    x, y = cx + r * math.cos(a), cy + r * math.sin(a)
-    d.polygon([(x + s * 0.12, y - s * 0.02), (x - s * 0.06, y - s * 0.06), (x + s * 0.02, y + s * 0.13)], fill=col)
+    px, py = cx + r * math.cos(a), cy + r * math.sin(a)
+    tx, ty = -math.sin(a), math.cos(a)      # gidiş yönü (saat yönü)
+    nx, ny = math.cos(a), math.sin(a)       # yarıçap yönü
+    tip = (px + tx * s * 0.17, py + ty * s * 0.17)
+    d.polygon([tip, (px - nx * s * 0.17, py - ny * s * 0.17), (px + nx * s * 0.17, py + ny * s * 0.17)], fill=col)
     return done(im, n)
 
 

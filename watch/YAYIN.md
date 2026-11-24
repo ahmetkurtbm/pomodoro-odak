@@ -31,16 +31,18 @@ DevEco Studio'da ürün `release` seçilip **Build > Build Hap(s)/APP(s) > Build
 ## 3. AppGallery Connect
 
 1. **Apps and atomic services → Release**: paket adı, uygulama adı (Pomodoro Odak), cihaz **Sports watch**, varsayılan dil Türkçe.
-2. **Package management → Upload**: `.app` dosyası, kullanım senaryosu "Testing and official release", Çin anakarası "No".
+2. **Package management → Upload**: `.app` dosyası, kullanım senaryosu "Testing and official release", **Çin anakarası "Yes"**. Saat uygulamaları Çin anakarasını da kapsamak zorunda; "No" seçilirse sürüm "Select China Mainland" gerekçesiyle reddedilir.
 3. **App information**:
    - Cihazlar: yalnızca **Sports watch**. AppGallery lite wearable paketlerini (GT serisi) "Sports watch" olarak tanır; Smart watch da seçiliyse paket sürüm ekranında "Unavailable" görünür ve seçilemez ("The device types supported by the package are fewer than those specified"). Uygulamayı oluştururken de cihaz olarak Sports watch seçilmeli.
    - Simge: `magaza/simge-216-saydam.png` (paketteki simgeyle aynı, saydam zemin; 1024 px sürümü de var)
    - Kategori: Apps / Productivity; etiketler: Focus (ana), Time management, Alarms, Study
    - Ad, kısa ve uzun açıklama (TR ve EN): [magaza/metinler.md](../magaza/metinler.md)
+   - **Çince (Basitleştirilmiş) yerelleştirme zorunlu**, Çin anakarası seçiliyse: ad `番茄专注 Pomodoro Odak`, kısa ve uzun açıklama, simge ve ekran görüntüleri. Pakette de Çince kaynak olmalı (`entry/src/main/resources/zh_CN/element/string.json`).
 4. **Version information → Draft**:
    - Gizlilik politikası: https://ahmetkurtbm.github.io/pomodoro-odak/magaza/gizlilik.html
    - Ekran görüntüleri: `magaza/ekran/` (470 ve 840 px; yükleme ekranının istediği boyut seçilir)
    - Yaş derecelendirmesi anketi: şiddet, satın alma, veri toplama yok → 3+
+   - **Filing information → App type: Standalone app** (sunucusu ve ağ erişimi olmayan uygulama)
 5. **Prices & Sales**: ücretsiz, Türkiye.
 6. **Submit for review**. Sonuç e-postayla gelir.
 
@@ -48,6 +50,8 @@ DevEco Studio'da ürün `release` seçilip **Build > Build Hap(s)/APP(s) > Build
 
 - **Chrome'da App information sayfası boş kalıyor:** Sayfanın bir JavaScript parçası (`/agc/amp/static/js/chunk-….js`) 404 dönüyor. Microsoft Edge'de açılıyor.
 - **Version information → Draft "Page not found":** 2026-11-05 itibarıyla hem Chrome'da hem Edge'de, App information sayfasındaki **Next** ile de açılmıyor. Huawei desteğine bildirilmesi gerekiyor (sağ üstteki **?** → destek talebi).
+
+- **İnceleme raporu (1.0.3, 2026-11-24):** Reddedildi, "Some modules run with an error". Bulgular: döner tacı (crown) desteklenmiyor; zamanlayıcı sayfası kare saatte kayık, kesik ve üst üste biniyor; "baştan başlat" oku yanlış çiziliyor; zamanlama sırasında menüye gidip dönünce sayaç duruyor; halka ile süre uyuşmuyor. Testler GT 6 (yuvarlak) ve FIT 5 (kare) üzerinde yapıldı. 1.0.4'te düzeltildi: ekranlar 380 px'lik ortalanmış kutuya alındı, sayfa değişmeden önce kayıtların bitmesi bekleniyor, halka yüzdesi görünen saniyeyle hesaplanıyor, ok simgesi yeniden çizildi. Döner taç desteği eklenmedi (lite wearable JS tarafında doğrulanmış bir API bulunamadı).
 
 ## Kaynaklar
 

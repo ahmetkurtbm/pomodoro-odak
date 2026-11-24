@@ -48,11 +48,11 @@ export default {
   flipKeepOn: function () { engine.flip('keepOn'); this.refresh(); },
   flipAuto: function () { engine.flip('auto'); this.refresh(); },
 
-  back: function () { router.replace({ uri: 'pages/menu/index' }); },
+  back: function () { engine.flush(function () { router.replace({ uri: 'pages/menu/index' }); }); },
 
   // soldan sağa kaydırınca geri
   onSwipe: function (e) {
     if (!e) return;
-    if (e.direction === 'right') router.replace({ uri: 'pages/menu/index' });
+    if (e.direction === 'right') this.back();
   }
 };
