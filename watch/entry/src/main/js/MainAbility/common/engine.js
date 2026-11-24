@@ -3,6 +3,7 @@
 // uygulama kapanıp açılsa da kaldığı yerden devam eder.
 import vibrator from '@system.vibrator';
 import brightness from '@system.brightness';
+import router from '@system.router';
 import store from './store.js';
 
 var MODES = {
@@ -18,6 +19,9 @@ var PRESETS = [
   { name: 'Kısa', mins: [15, 3, 10] }
 ];
 
+// Derleyici her sayfayı ayrı paket yapar: bu dosyanın değişkenleri sayfa değişince sıfırlanır.
+// Bu yüzden durum sayfadan sayfaya router parametresiyle taşınır (go / adopt); kayıt (storage)
+// uygulama kapanıp açılınca durumu geri getirmek içindir.
 var settings = {
   preset: 0,        // PRESETS indeksi, -1 = özel
   work: 25, short: 5, long: 15,
@@ -57,21 +61,55 @@ function leftMs() {
 
 // --- kayıt ----------------------------------------------------------------
 
-function saveSettings() {
-  store.set('settings', [settings.preset, settings.work, settings.short, settings.long, settings.every,
-    settings.vibrate ? 1 : 0, settings.keepOn ? 1 : 0, settings.auto ? 1 : 0].join(','));
+function settingsText() {
+  return [settings.preset, settings.work, settings.short, settings.long, settings.every,
+    settings.vibrate ? 1 : 0, settings.keepOn ? 1 : 0, settings.auto ? 1 : 0].join(',');
 }
 
-function saveState() {
-  store.set('state', [state.mode === 'work' ? 0 : state.mode === 'short' ? 1 : 2, state.round,
-    state.running ? 1 : 0, state.endAt, state.left].join(','));
+function stateText() {
+  return [state.mode === 'work' ? 0 : state.mode === 'short' ? 1 : 2, state.round,
+    state.running ? 1 : 0, state.endAt, state.left].join(',');
 }
 
-function saveStats() {
+function statsText() {
   var keys = Object.keys(stats).sort(), parts = [], i;
   while (keys.length > 14) delete stats[keys.shift()];
   for (i = 0; i < keys.length; i++) parts.push(keys[i] + ':' + stats[keys[i]][0] + ':' + stats[keys[i]][1]);
-  store.set('stats', parts.join(';'));
+  return parts.join(';');
+}
+
+function saveSettings() { store.set('settings', settingsText()); }
+function saveState() { store.set('state', stateText()); }
+function saveStats() { store.set('stats', statsText()); }
+
+function applySettings(s) {
+  if (!s) return;
+  var n = store.numbers(s);
+  settings.preset = n[0]; settings.work = n[1] || 25; settings.short = n[2] || 5; settings.long = n[3] || 15;
+  settings.every = n[4] || 4; settings.vibrate = n[5] === 1; settings.keepOn = n[6] === 1; settings.auto = n[7] === 1;
+}
+
+function applyState(st) {
+  if (!st) { state.left = totalOf('work'); return; }
+  var m = store.numbers(st);
+  state.mode = m[0] === 1 ? 'short' : m[0] === 2 ? 'long' : 'work';
+  state.round = m[1] || 1; state.running = m[2] === 1; state.endAt = m[3]; state.left = m[4];
+}
+
+function applyStats(txt) {
+  var rows = txt ? txt.split(';') : [], i;
+  stats = {};
+  for (i = 0; i < rows.length; i++) {
+    var f = rows[i].split(':');
+    if (f.length === 3) stats[f[0]] = [parseInt(f[1], 10) || 0, parseInt(f[2], 10) || 0];
+  }
+}
+
+function finishLoad() {
+  loaded = true;
+  if (state.running) startTicker();
+  var list = waiting, i; waiting = [];
+  for (i = 0; i < list.length; i++) list[i]();
 }
 
 function load(cb) {
@@ -79,31 +117,38 @@ function load(cb) {
   waiting.push(cb);
   if (waiting.length > 1) return;
   store.get('settings', '', function (s) {
-    if (s) {
-      var n = store.numbers(s);
-      settings.preset = n[0]; settings.work = n[1] || 25; settings.short = n[2] || 5; settings.long = n[3] || 15;
-      settings.every = n[4] || 4; settings.vibrate = n[5] === 1; settings.keepOn = n[6] === 1; settings.auto = n[7] === 1;
-    }
+    applySettings(s);
     store.get('state', '', function (st) {
-      if (st) {
-        var m = store.numbers(st);
-        state.mode = m[0] === 1 ? 'short' : m[0] === 2 ? 'long' : 'work';
-        state.round = m[1] || 1; state.running = m[2] === 1; state.endAt = m[3]; state.left = m[4];
-      } else {
-        state.left = totalOf('work');
-      }
+      applyState(st);
       store.get('stats', '', function (txt) {
-        var rows = txt ? txt.split(';') : [], i;
-        for (i = 0; i < rows.length; i++) {
-          var f = rows[i].split(':');
-          if (f.length === 3) stats[f[0]] = [parseInt(f[1], 10) || 0, parseInt(f[2], 10) || 0];
-        }
-        loaded = true;
-        if (state.running) startTicker();
-        var list = waiting; waiting = [];
-        for (i = 0; i < list.length; i++) list[i]();
+        applyStats(txt);
+        if (!loaded) finishLoad();
       });
     });
+  });
+}
+
+// Önceki sayfanın bıraktığı anlık görüntü: "ayarlar|durum|istatistik". Saklamadan hızlı ve eşzamanlıdır.
+function snapshot() {
+  return settingsText() + '|' + stateText() + '|' + statsText();
+}
+
+function adopt(text) {
+  if (loaded || !text || typeof text !== 'string') return false;
+  var parts = text.split('|');
+  if (parts.length !== 3) return false;
+  applySettings(parts[0]);
+  applyState(parts[1]);
+  applyStats(parts[2]);
+  finishLoad();
+  return true;
+}
+
+// Sayfa değiştirir; durum parametreyle taşınır, kayıtların bitmesi de beklenir.
+function go(uri) {
+  var snap = snapshot();
+  store.flush(function () {
+    router.replace({ uri: uri, params: { pomo: snap } });
   });
 }
 
@@ -259,6 +304,22 @@ function adjust(field, delta) {
   changed(before);
 }
 
+// Döner taç: duraklatılmış aşamanın süresini dir (+1 / -1) dakika değiştirir. Çalışırken yok sayılır.
+function crown(dir) {
+  if (state.running) return false;
+  var f = state.mode, limits = { work: [5, 90], short: [1, 30], long: [5, 45] };
+  var v = settings[f] + dir;
+  if (v < limits[f][0]) v = limits[f][0];
+  if (v > limits[f][1]) v = limits[f][1];
+  if (v === settings[f]) return false;
+  var before = totalOf(state.mode);
+  settings[f] = v;
+  settings.preset = -1;
+  changed(before);
+  notify();
+  return true;
+}
+
 function flip(field) {
   settings[field] = !settings[field];
   if (field === 'keepOn') screen(settings.keepOn && state.running);
@@ -311,13 +372,13 @@ function streak() {
 function setListener(fn) { listener = fn; }
 
 // sayfa değiştirmeden önce kayıtların bitmesini bekler
-function flush(cb) { store.flush(cb); }
+function whenSaved(cb) { store.flush(cb); }
 
 // düğmeye basınca kısa dokunma hissi
 function haptic() { buzz('short'); }
 
 export default {
-  load: load, view: view, setListener: setListener, flush: flush, haptic: haptic,
+  load: load, view: view, setListener: setListener, flush: whenSaved, go: go, adopt: adopt, crown: crown, haptic: haptic,
   toggle: toggle, reset: reset, skip: skip,
   settings: settings, presetName: presetName, nextPreset: nextPreset, adjust: adjust, flip: flip,
   week: week, streak: streak

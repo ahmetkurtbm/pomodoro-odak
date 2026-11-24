@@ -1,5 +1,4 @@
 // Ayarlar: hazır ayar, süreler, titreşim, ekran, otomatik başlatma. Her değişiklik hemen kaydedilir.
-import router from '@system.router';
 import engine from '../../common/engine.js';
 
 function onOff(v) { return v ? 'Açık' : 'Kapalı'; }
@@ -17,6 +16,7 @@ export default {
   },
 
   onInit: function () {
+    engine.adopt(this.pomo);
     var self = this;
     engine.load(function () { self.refresh(); });
   },
@@ -48,7 +48,7 @@ export default {
   flipKeepOn: function () { engine.flip('keepOn'); this.refresh(); },
   flipAuto: function () { engine.flip('auto'); this.refresh(); },
 
-  back: function () { engine.flush(function () { router.replace({ uri: 'pages/menu/index' }); }); },
+  back: function () { engine.go('pages/menu/index'); },
 
   // soldan sağa kaydırınca geri
   onSwipe: function (e) {

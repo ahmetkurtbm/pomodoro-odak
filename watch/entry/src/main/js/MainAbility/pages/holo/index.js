@@ -1,7 +1,7 @@
 // Hologram: cisimlerin dönüşü bilgisayarda kare kare çizilir (tools/render-frames.js
 // + tools/frames-to-png.py), saat yalnızca resimleri sırayla gösterir.
 // Her cisim kendi simetri aralığı kadar döndürülmüştür, kareler kesintisiz döngü yapar.
-import router from '@system.router';
+import engine from '../../common/engine.js';
 
 // frames: kare sayısı, ms: kareler arası süre (saniyede ~45 derece dönüş)
 var SHAPES = [
@@ -31,6 +31,7 @@ export default {
   },
 
   onInit: function () {
+    engine.adopt(this.pomo);
     this.show(0);
   },
 
@@ -86,13 +87,13 @@ export default {
 
   back: function () {
     this.stop();
-    router.replace({ uri: 'pages/mola/index' });
+    engine.go('pages/mola/index');
   },
 
   // soldan sağa kaydırınca geri (sağdan sola: sonraki cisim)
   onSwipe: function (e) {
     if (!e) return;
-    if (e.direction === 'right') router.replace({ uri: 'pages/mola/index' });
+    if (e.direction === 'right') engine.go('pages/mola/index');
     else if (e.direction === 'left') this.next();
   }
 };

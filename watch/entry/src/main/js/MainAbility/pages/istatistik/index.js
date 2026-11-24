@@ -1,5 +1,4 @@
 // İstatistik: bugünün turları ve dakikaları, seri, son 7 günün çubukları.
-import router from '@system.router';
 import engine from '../../common/engine.js';
 
 export default {
@@ -17,6 +16,7 @@ export default {
   },
 
   onInit: function () {
+    engine.adopt(this.pomo);
     var self = this;
     engine.load(function () { self.refresh(); });
   },
@@ -35,11 +35,11 @@ export default {
     this.streak = '' + engine.streak();
   },
 
-  back: function () { router.replace({ uri: 'pages/menu/index' }); },
+  back: function () { engine.go('pages/menu/index'); },
 
   // soldan sağa kaydırınca geri
   onSwipe: function (e) {
     if (!e) return;
-    if (e.direction === 'right') router.replace({ uri: 'pages/menu/index' });
+    if (e.direction === 'right') engine.go('pages/menu/index');
   }
 };

@@ -1,5 +1,4 @@
 // Mola köşesi: molada küçük bir oyun ya da hologram. Zamanlayıcı arkada çalışmaya devam eder.
-import router from '@system.router';
 import engine from '../../common/engine.js';
 
 export default {
@@ -8,6 +7,7 @@ export default {
   },
 
   onInit: function () {
+    engine.adopt(this.pomo);
     var self = this;
     engine.load(function () { self.refresh(); });
   },
@@ -26,13 +26,13 @@ export default {
     this.status = v.label + ' ' + v.time + (v.running ? '' : ' · durdu');
   },
 
-  openRefleks: function () { router.replace({ uri: 'pages/refleks/index' }); },
-  openHolo: function () { router.replace({ uri: 'pages/holo/index' }); },
-  back: function () { router.replace({ uri: 'pages/menu/index' }); },
+  openRefleks: function () { engine.go('pages/refleks/index'); },
+  openHolo: function () { engine.go('pages/holo/index'); },
+  back: function () { engine.go('pages/menu/index'); },
 
   // soldan sağa kaydırınca geri
   onSwipe: function (e) {
     if (!e) return;
-    if (e.direction === 'right') router.replace({ uri: 'pages/menu/index' });
+    if (e.direction === 'right') engine.go('pages/menu/index');
   }
 };

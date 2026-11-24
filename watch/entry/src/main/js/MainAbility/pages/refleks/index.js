@@ -1,6 +1,6 @@
 // Refleks: hedef rastgele bir anda ve yerde çıkar, olabildiğince hızlı dokunulur.
 // 5 tur sonunda ortalama ve en iyi süre gösterilir. Erken dokunmak turu bozar.
-import router from '@system.router';
+import engine from '../../common/engine.js';
 
 var ROUNDS = 5;
 var POSITIONS = 9;
@@ -11,6 +11,10 @@ var state = 'idle', timer = null, shownAt = 0, times = [], best = 0, lastPos = -
 function now() { return new Date().getTime(); }
 
 export default {
+  onInit: function () {
+    engine.adopt(this.pomo);
+  },
+
   data: {
     msg: 'Refleks',
     detail: 'Başlamak için dokun',
@@ -101,12 +105,12 @@ export default {
 
   back: function () {
     this.clear();
-    router.replace({ uri: 'pages/mola/index' });
+    engine.go('pages/mola/index');
   },
 
   // soldan sağa kaydırınca geri
   onSwipe: function (e) {
     if (!e) return;
-    if (e.direction === 'right') router.replace({ uri: 'pages/mola/index' });
+    if (e.direction === 'right') engine.go('pages/mola/index');
   }
 };

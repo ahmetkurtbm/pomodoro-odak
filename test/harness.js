@@ -17,15 +17,18 @@ function moduleBody(file, name) {
 const SOURCE = moduleBody('store.js', 'store') + '\n' + moduleBody('engine.js', 'engine') + '\nmodule.exports = engine;';
 
 // clock: { now } paylaşılan sahte saat; disk: anahtar -> değer
-function watch(clock, disk) {
+// opts.pomo: önceki sayfanın router parametresiyle bıraktığı anlık görüntü (disk yerine bu kullanılır)
+function watch(clock, disk, opts) {
   const timers = [];
-  const log = { buzz: [], screen: [] };
+  const log = { buzz: [], screen: [], nav: [] };
   const RealDate = Date;
   function FakeDate(t) { return t === undefined ? new RealDate(clock.now) : new RealDate(t); }
   const ctx = {
     module: {},
     Math, Object, parseInt, parseFloat,
     Date: FakeDate,
+    setTimeout() { return 0; },
+    router: { replace(o) { log.nav.push(o); } },
     setInterval(fn, ms) { timers.push({ fn, ms, at: clock.now + ms, id: timers.length + 1 }); return timers.length; },
     clearInterval(id) { timers.forEach((t) => { if (t.id === id) t.dead = true; }); },
     storage: {
@@ -54,6 +57,7 @@ function watch(clock, disk) {
   }
 
   let ready = false;
+  if (opts && opts.pomo) engine.adopt(opts.pomo);
   engine.load(() => { ready = true; });
   if (!ready) throw new Error('motor yüklenmedi');
   return { engine, advance, log, timers };
