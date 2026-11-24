@@ -1,6 +1,6 @@
 // Pomodoro: zamanlayıcı ekranı. Süreyi motor (common/engine.js) tutar; sayfa yalnızca gösterir.
 // Saatin canvas'ı tekrarlı çizimde bellek sızdırdığı için halka hazır progress bileşenidir.
-// Sağdan sola kaydırınca menü açılır, soldan sağa kaydırınca uygulama kapanır.
+// Sola (ya da sağa) kaydırınca uygulama kapanır, yukarı ya da aşağı kaydırınca menü açılır.
 // Süre kayıtlı olduğu için kapatınca kaybolmaz; yeniden açınca kaldığı yerden devam eder.
 import app from '@system.app';
 import engine from '../../common/engine.js';
@@ -79,8 +79,8 @@ export default {
 
   onSwipe: function (e) {
     if (!e) return;
-    if (e.direction === 'left') this.openMenu();
-    else if (e.direction === 'right') app.terminate();
+    if (e.direction === 'left' || e.direction === 'right') app.terminate();
+    else if (e.direction === 'up' || e.direction === 'down') this.openMenu();
   },
 
   openMenu: function () {
