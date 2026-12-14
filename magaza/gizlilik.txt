@@ -1,0 +1,97 @@
+Pomodoro Odak: Gizlilik Politikası
+
+Son güncelleme: 12 Kasım 2026
+
+Pomodoro Odak, Huawei Watch için bir odak zamanlayıcısıdır. Bu sayfa uygulamanın verilerinizle ne yaptığını açıklar. Kısaca: hiçbir kişisel veri toplanmaz ve hiçbir yere gönderilmez.
+
+Toplanan veriler
+
+Uygulama kişisel veri, konum, sağlık verisi, kişi listesi ya da cihaz kimliği toplamaz. Hesap açmanız gerekmez.
+
+Saatte tutulan bilgiler
+
+Uygulama yalnızca çalışması için gereken şu bilgileri saatinizin kendi hafızasında saklar: zamanlayıcı ayarları (süreler, titreşim ve ekran tercihleri), devam eden turun durumu ve son 14 günün tamamlanan tur sayısı ile dakikaları. Bu bilgiler saatten dışarı çıkmaz. Uygulamayı kaldırdığınızda silinir.
+
+İnternet ve üçüncü taraflar
+
+Uygulama internete bağlanmaz. Reklam, analiz ya da başka bir üçüncü taraf hizmeti içermez ve hiçbir veriyi kimseyle paylaşmaz.
+
+İzinler
+
+Uygulama yalnızca saatin titreşim motorunu (tur bitince haber vermek için) ve ekranı açık tutma ayarını (bu seçeneği açarsanız) kullanır.
+
+Çocuklar
+
+Uygulama hiçbir yaş grubundan veri toplamadığı için çocuklar için de güvenlidir.
+
+Haklarınız
+
+Uygulama sizinle ilgili hiçbir kişisel veriyi toplamadığı ve saklamadığı için erişilecek, düzeltilecek ya da silinecek bir kayıt bizde bulunmaz. Saatte tutulan ayar ve istatistikleri dilediğiniz zaman silebilirsiniz: uygulamayı saatten kaldırmanız yeterlidir. KVKK ve GDPR kapsamındaki haklarınızla ilgili her soru için aşağıdaki adrese yazabilirsiniz; 30 gün içinde yanıtlanır.
+
+İletişim
+
+Sorularınız için: ahmetkurtk2@gmail.com
+
+==========
+
+Pomodoro Odak: Privacy Policy
+
+Last updated: November 12, 2026
+
+Pomodoro Odak is a focus timer for Huawei Watch. In short: it collects no personal data and sends nothing anywhere.
+
+Data collected
+
+The app does not collect personal data, location, health data, contacts or device identifiers. No account is required.
+
+Data stored on the watch
+
+The app stores only what it needs to work, in the watch's own storage: timer settings (durations, vibration and screen preferences), the state of the current session, and the number of completed sessions and minutes for the last 14 days. This data never leaves the watch and is deleted when the app is uninstalled.
+
+Internet and third parties
+
+The app does not connect to the internet. It contains no ads, analytics or other third-party services and shares no data with anyone.
+
+Permissions
+
+The app uses only the watch's vibration motor (to signal the end of a session) and the keep-screen-on setting (if you enable that option).
+
+Your rights
+
+Because the app collects and stores no personal data about you, there is no record for us to access, correct or delete. You can delete the settings and statistics kept on the watch at any time by uninstalling the app. For any question about your rights under the GDPR or other data protection laws, write to the address below; we reply within 30 days.
+
+Contact
+
+Questions: ahmetkurtk2@gmail.com
+
+==========
+
+番茄专注 Pomodoro Odak：隐私政策
+
+最后更新：2026年11月12日
+
+Pomodoro Odak 是一款适用于华为手表的专注计时器。简而言之：本应用不收集任何个人信息，也不向任何地方发送数据。
+
+收集的数据
+
+本应用不收集个人信息、位置、健康数据、联系人或设备标识符，也无需注册账号。
+
+保存在手表上的信息
+
+应用仅在手表自身存储中保存运行所需的信息：计时设置（时长、振动和屏幕偏好）、当前计时状态，以及最近14天完成的番茄钟数量和分钟数。这些信息不会离开手表，卸载应用后即被删除。
+
+网络与第三方
+
+本应用不联网，不含广告、统计分析或其他第三方服务，也不与任何人共享数据。
+
+权限
+
+应用仅使用手表的振动马达（在一轮结束时提醒）和屏幕常亮设置（仅在您开启该选项时）。
+
+您的权利
+
+由于本应用不收集、不存储您的任何个人信息，我们没有可供访问、更正或删除的记录。您可随时通过卸载应用删除手表上保存的设置和统计。如对个人信息保护有任何疑问，请发送邮件至下方地址，我们将在30天内回复。
+
+联系方式
+
+问题咨询：ahmetkurtk2@gmail.com
