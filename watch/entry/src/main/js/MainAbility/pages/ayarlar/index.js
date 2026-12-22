@@ -1,5 +1,6 @@
 // Ayarlar: hazır ayar, süreler, titreşim, ekran, otomatik başlatma. Her değişiklik hemen kaydedilir.
 import engine from '../../common/engine.js';
+import crown from '../../common/crown.js';
 
 function onOff(v) { return v ? 'Açık' : 'Kapalı'; }
 
@@ -20,6 +21,9 @@ export default {
     var self = this;
     engine.load(function () { self.refresh(); });
   },
+
+  // Döner taç listeyi satır satır kaydırır (10 satır).
+  onShow: function () { crown.bind(this, 'lst', 10); },
 
   refresh: function () {
     var s = engine.settings;

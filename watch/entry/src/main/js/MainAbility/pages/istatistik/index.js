@@ -1,5 +1,6 @@
 // İstatistik: bugünün turları ve dakikaları, seri, son 7 günün çubukları.
 import engine from '../../common/engine.js';
+import crown from '../../common/crown.js';
 
 export default {
   data: {
@@ -20,6 +21,9 @@ export default {
     var self = this;
     engine.load(function () { self.refresh(); });
   },
+
+  // Döner taç listeyi satır satır kaydırır (11 satır).
+  onShow: function () { crown.bind(this, 'lst', 11); },
 
   refresh: function () {
     var w = engine.week(), max = 1, i;

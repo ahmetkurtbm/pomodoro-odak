@@ -79,3 +79,58 @@ test('halka yüzdesi ekrandaki süreyle uyumludur ve geriye gitmez', () => {
     advance(7000);
   }
 });
+
+// Döner taçla liste kaydırma (istatistik ve ayarlar): common/crown.js
+function loadCrown() {
+  const fs = require('fs');
+  const path = require('path');
+  const vm = require('vm');
+  const file = path.join(__dirname, '..', 'watch', 'entry', 'src', 'main', 'js', 'MainAbility', 'common', 'crown.js');
+  const src = fs.readFileSync(file, 'utf8').replace('export default', 'var crown =') + '\nmodule.exports = crown;';
+  return (ctx) => { ctx.module = { exports: {} }; vm.runInNewContext(src, ctx); return ctx.module.exports; };
+}
+
+function fakeList() {
+  const list = { calls: [], focus: null };
+  list.scrollTo = (o) => list.calls.push(o.index);
+  list.rotation = (o) => { list.focus = o.focus; };
+  return list;
+}
+
+test('taç listeyi satır satır kaydırır ve kendi taç odağını kapatır', () => {
+  const list = fakeList();
+  let handler = null;
+  const crown = loadCrown()({ setMonitorForCrownEvents: (h) => { handler = h; } });
+  const page = { $element: (id) => (id === 'lst' ? list : null) };
+  assert.equal(crown.bind(page, 'lst', 4), true);
+  assert.equal(list.focus, false);
+
+  const ev = (v) => handler({ angularVelocity: v, degree: 0, timestamp: 0 });
+  ev(5); assert.deepEqual(list.calls, []);          // tek olay yetmez
+  ev(5); assert.deepEqual(list.calls, [1]);
+  ev(5); ev(5); ev(5); ev(5); ev(5); ev(5);
+  assert.deepEqual(list.calls, [1, 2, 3]);          // son satırda durur
+  ev(-5); ev(-5);
+  assert.deepEqual(list.calls, [1, 2, 3, 2]);
+  for (let i = 0; i < 20; i++) ev(-5);
+  assert.equal(list.calls[list.calls.length - 1], 0); // başta durur
+  assert.ok(list.calls.every((i) => i >= 0 && i <= 3));
+});
+
+test('taç yönü angularVelocity yoksa degree farkından alınır', () => {
+  const list = fakeList();
+  let handler = null;
+  const crown = loadCrown()({ setMonitorForCrownEvents: (h) => { handler = h; } });
+  crown.bind({ $element: () => list }, 'lst', 5);
+  handler({ degree: 10 }); handler({ degree: 20 });
+  assert.deepEqual(list.calls, [1]);
+  handler({ degree: 15 }); handler({ degree: 5 });
+  assert.deepEqual(list.calls, [1, 0]);
+});
+
+test('taç desteklenmiyorsa bağlama false döner ve hata vermez', () => {
+  const crown = loadCrown()({});
+  assert.equal(crown.bind({ $element: () => fakeList() }, 'lst', 3), false);
+  const crown2 = loadCrown()({ setMonitorForCrownEvents: () => {} });
+  assert.equal(crown2.bind({ $element: () => null }, 'lst', 3), false);
+});

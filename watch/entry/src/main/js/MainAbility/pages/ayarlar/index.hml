@@ -1,4 +1,4 @@
-<list class="list" onswipe="onSwipe">
+<list id="lst" class="list" onswipe="onSwipe">
     <list-item class="head">
         <text class="title">Ayarlar</text>
     </list-item>
