@@ -153,3 +153,108 @@
   font-size: 16px;
   color: #9AA7B4;
 }
+
+/* Yuvarlak ekran (GT 6): aynı yerleşim 1,17 kat büyük. Saat sınıfı ve stile veri bağlamayı kabul etmediği için ayrı sınıflar. */
+.r-box {
+  width: 445px;
+  height: 445px;
+}
+
+.r-ring {
+  left: 7px;
+  top: 7px;
+  width: 431px;
+  height: 431px;
+  start-angle: 0deg;
+  total-angle: 360deg;
+  stroke-width: 16px;
+}
+
+.r-preset {
+  left: 105px;
+  top: 51px;
+  width: 234px;
+  height: 28px;
+  text-align: center;
+  font-size: 19px;
+  color: #7D8FA3;
+}
+
+.r-label {
+  left: 76px;
+  top: 80px;
+  width: 292px;
+  height: 37px;
+  text-align: center;
+  font-size: 26px;
+}
+
+.r-time {
+  left: 47px;
+  top: 117px;
+  width: 351px;
+  height: 94px;
+  text-align: center;
+  font-size: 80px;
+  color: #F0F4F8;
+}
+
+.r-round {
+  left: 105px;
+  top: 213px;
+  width: 234px;
+  height: 30px;
+  text-align: center;
+  font-size: 21px;
+  color: #9AA7B4;
+}
+
+.r-main {
+  left: 164px;
+  top: 248px;
+  width: 117px;
+  height: 117px;
+  border-radius: 58px;
+  justify-content: center;
+  align-items: center;
+}
+
+.r-main-icon {
+  width: 54px;
+  height: 54px;
+}
+
+.r-side {
+  top: 267px;
+  width: 84px;
+  height: 84px;
+  border-radius: 42px;
+  background-color: #1A2630;
+  justify-content: center;
+  align-items: center;
+}
+
+.r-left {
+  left: 68px;
+}
+
+.r-right {
+  left: 292px;
+}
+
+.r-side-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.r-menu {
+  left: 166px;
+  top: 370px;
+  width: 112px;
+  height: 37px;
+  border-radius: 19px;
+  background-color: #131C24;
+  text-align: center;
+  font-size: 19px;
+  color: #9AA7B4;
+}

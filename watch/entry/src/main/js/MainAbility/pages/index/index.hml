@@ -1,5 +1,5 @@
 <div class="container" onswipe="onSwipe">
-  <stack class="box">
+  <stack class="box" show="{{rect}}">
     <!-- saat sınıfı veriye bağlamayı kabul etmiyor: her aşamanın kendi renkli halkası -->
     <progress class="ring work" type="arc" percent="{{percent}}" show="{{isWork}}"></progress>
     <progress class="ring short" type="arc" percent="{{percent}}" show="{{isShort}}"></progress>
@@ -29,5 +29,36 @@
     </div>
 
     <text class="menu" onclick="openMenu">MENÜ</text>
+  </stack>
+  <stack class="r-box" show="{{circ}}">
+    <!-- saat sınıfı veriye bağlamayı kabul etmiyor: her aşamanın kendi renkli halkası -->
+    <progress class="r-ring work" type="arc" percent="{{percent}}" show="{{isWork}}"></progress>
+    <progress class="r-ring short" type="arc" percent="{{percent}}" show="{{isShort}}"></progress>
+    <progress class="r-ring long" type="arc" percent="{{percent}}" show="{{isLong}}"></progress>
+
+    <text class="r-preset">{{preset}}</text>
+    <text class="r-label work-text" show="{{isWork}}">{{label}}</text>
+    <text class="r-label short-text" show="{{isShort}}">{{label}}</text>
+    <text class="r-label long-text" show="{{isLong}}">{{label}}</text>
+    <text class="r-time">{{time}}</text>
+    <text class="r-round">{{round}}</text>
+
+    <div class="r-side r-left" onclick="reset">
+        <image class="r-side-icon" src="/common/icons/reset.png"></image>
+    </div>
+    <div class="r-main work-bg" onclick="toggle" show="{{isWork}}">
+        <image class="r-main-icon" src="{{icon}}"></image>
+    </div>
+    <div class="r-main short-bg" onclick="toggle" show="{{isShort}}">
+        <image class="r-main-icon" src="{{icon}}"></image>
+    </div>
+    <div class="r-main long-bg" onclick="toggle" show="{{isLong}}">
+        <image class="r-main-icon" src="{{icon}}"></image>
+    </div>
+    <div class="r-side r-right" onclick="skip">
+        <image class="r-side-icon" src="/common/icons/skip.png"></image>
+    </div>
+
+    <text class="r-menu" onclick="openMenu">MENÜ</text>
   </stack>
 </div>

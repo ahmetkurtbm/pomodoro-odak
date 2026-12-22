@@ -3,6 +3,7 @@
 // Sola (ya da sağa) kaydırınca uygulama kapanır, yukarı ya da aşağı kaydırınca menü açılır.
 // Süre kayıtlı olduğu için kapatınca kaybolmaz; yeniden açınca kaldığı yerden devam eder.
 import app from '@system.app';
+import device from '@system.device';
 import engine from '../../common/engine.js';
 
 export default {
@@ -16,6 +17,8 @@ export default {
     isShort: false,
     isLong: false,
     icon: '/common/icons/play.png',
+    circ: false,
+    rect: true,
     lastDegree: 0,
     crownSteps: 0
   },
@@ -23,6 +26,13 @@ export default {
   onInit: function () {
     engine.adopt(this.pomo);
     var self = this;
+    // Yuvarlak ekranda (GT 6) büyük düzen. Simülatör şekli 'rect' bildirdiği için ölçüye de bakılır:
+    // en ve boy eşit ve en az 440 px ise yuvarlak saat sayılır.
+    device.getInfo({ success: function (d) {
+      if (!d) return;
+      var big = d.screenShape === 'circle' || (d.windowWidth === d.windowHeight && d.windowWidth >= 440);
+      if (big) { self.circ = true; self.rect = false; }
+    } });
     engine.load(function () { self.refresh(); });
   },
 
